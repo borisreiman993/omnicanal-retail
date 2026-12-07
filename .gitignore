@@ -9,3 +9,5 @@ backups/*.dump
 .vscode/
 db.sqlite3
 media/
+
+datos_local.json

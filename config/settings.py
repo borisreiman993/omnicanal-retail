@@ -36,6 +36,8 @@ def env_int(nombre, defecto):
 DEBUG = env_bool("DEBUG", True)
 SECRET_KEY = os.getenv("SECRET_KEY", "clave-solo-para-desarrollo-local-cambiar")
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
+# Origenes HTTPS confiables para formularios (ej: https://omnisport.azurewebsites.net)
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
 
 NOMBRE_TIENDA = os.getenv("NOMBRE_TIENDA", "OmniSport")
 SLOGAN_TIENDA = os.getenv("SLOGAN_TIENDA", "compra como quieras, retira donde quieras.")
@@ -60,6 +62,13 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+# WhiteNoise sirve los archivos estaticos en produccion (solo si esta instalado).
+try:
+    import whitenoise  # noqa: F401
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+except ImportError:
+    pass
 
 ROOT_URLCONF = "config.urls"
 
@@ -90,6 +99,8 @@ DATABASES = {
         "PASSWORD": os.getenv("DB_PASSWORD", ""),
         "HOST": os.getenv("DB_HOST", "localhost"),
         "PORT": os.getenv("DB_PORT", "5432"),
+        # Azure PostgreSQL exige SSL: definir DB_SSLMODE=require en produccion.
+        "OPTIONS": {"sslmode": os.getenv("DB_SSLMODE", "prefer")},
     }
 }
 
@@ -106,6 +117,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Fotos de productos subidas por el Administrador (se guardan en la carpeta media/ del proyecto).
 MEDIA_URL = "media/"
@@ -132,6 +144,10 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", False)
 SECURE_CONTENT_TYPE_NOSNIFF = True
+if not DEBUG:
+    # Azure App Service termina el HTTPS en su proxy y reenvia por HTTP.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_HSTS_SECONDS = env_int("SECURE_HSTS_SECONDS", 3600)
 
 # --- Reglas de negocio ---
 RESERVA_MINUTOS = env_int("RESERVA_MINUTOS", 15)
