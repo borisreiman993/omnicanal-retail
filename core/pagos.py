@@ -137,6 +137,9 @@ class AdaptadorPayPalSandbox(ProcesadorPago):
         if estado == "COMPLETED" and captura.get("status") == "COMPLETED":
             valor = float(captura["amount"]["value"])
             importe_clp = round(valor * settings.PAYPAL_CLP_POR_UNIDAD)
+            # PayPal solo usa 2 decimales: si lo cobrado es el equivalente exacto del importe esperado, se acepta ese importe.
+            if esperado and captura["amount"]["value"] == self._a_moneda_paypal(esperado["importe"]):
+                importe_clp = esperado["importe"]
             return ResultadoCaptura(COMPLETADA, id_orden, captura.get("id", ""), importe_clp,
                                     esperado["moneda"] if captura["amount"]["currency_code"] == settings.PAYPAL_MONEDA else captura["amount"]["currency_code"],
                                     (unidad.get("payee") or {}).get("email_address", settings.PAGO_CUENTA_RECEPTORA))
