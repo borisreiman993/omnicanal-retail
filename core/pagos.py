@@ -116,6 +116,18 @@ class AdaptadorPayPalSandbox(ProcesadorPago):
         valor = importe_clp / settings.PAYPAL_CLP_POR_UNIDAD
         return f"{valor:.2f}"
 
+    def _contexto_retorno(self, referencia):
+        # Con SITIO_URL definido, PayPal devuelve al cliente a la pantalla de pago de la tienda.
+        if not settings.SITIO_URL:
+            return {}
+        pagina = f"{settings.SITIO_URL}/pago/{referencia}/"
+        return {"payment_source": {"paypal": {"experience_context": {
+            "return_url": pagina,
+            "cancel_url": pagina,
+            "user_action": "PAY_NOW",
+            "shipping_preference": "NO_SHIPPING",
+        }}}}
+
     def crear_orden(self, referencia, importe, moneda):
         try:
             datos = self._llamar("POST", "/v2/checkout/orders", {
@@ -124,7 +136,7 @@ class AdaptadorPayPalSandbox(ProcesadorPago):
                     "reference_id": str(referencia),
                     "amount": {"currency_code": settings.PAYPAL_MONEDA, "value": self._a_moneda_paypal(importe)},
                 }],
-            }, request_id=f"orden-{referencia}")
+            } | self._contexto_retorno(referencia), request_id=f"orden-{referencia}")
         except (urllib.error.URLError, KeyError, ValueError) as exc:
             raise ErrorProveedorPago(str(exc)) from exc
         aprobar = next((l["href"] for l in datos.get("links", []) if l.get("rel") in ("approve", "payer-action")), "")

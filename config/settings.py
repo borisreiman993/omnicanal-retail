@@ -162,6 +162,8 @@ PAYPAL_CLIENT_ID = os.getenv("PAYPAL_CLIENT_ID", "")
 PAYPAL_CLIENT_SECRET = os.getenv("PAYPAL_CLIENT_SECRET", "")
 PAYPAL_MONEDA = os.getenv("PAYPAL_MONEDA", "USD")
 PAYPAL_CLP_POR_UNIDAD = env_int("PAYPAL_CLP_POR_UNIDAD", 950)
+# Direccion publica de la tienda (ej: https://mi-sitio.azurewebsites.net). Si se define, PayPal devuelve al cliente a la tienda.
+SITIO_URL = os.getenv("SITIO_URL", "").rstrip("/")
 
 # --- Correo (RF-12) ---
 EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
