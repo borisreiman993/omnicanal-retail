@@ -11,7 +11,7 @@
 
 {% if op.estado == "RESERVADA" %}
   <div class="card"><h2>Pagar</h2>
-  <p>Tus unidades están reservadas. Tiempo restante: <strong id="cuenta" data-seg="{{ segundos }}">{{ segundos }} s</strong></p>
+  <p>Tus unidades están reservadas. Tiempo restante: <strong id="cuenta" data-seg="{{ segundos }}">... minutos</strong></p>
   {% if simulado %}
     <p class="ayuda">Pasarela de pago <strong>simulada</strong> (PayPal Sandbox). Elige el resultado que quieres probar:</p>
     <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="modo" value="aprobar"><button class="btn ok" type="submit">Aprobar el pago</button></form>
@@ -23,7 +23,7 @@
     <p class="ayuda">La compra solo se da por pagada cuando el servidor verifica la captura con PayPal.</p>
   {% endif %}
   </div>
-  <script>(function(){var e=document.getElementById('cuenta');if(!e)return;var s=parseInt(e.dataset.seg,10);setInterval(function(){s=Math.max(0,s-1);e.textContent=s+' s';if(s===0)location.reload();},1000);})();</script>
+  <script>(function(){var e=document.getElementById('cuenta');if(!e)return;var s=parseInt(e.dataset.seg,10);function f(){var m=Math.floor(s/60),r=s%60;e.textContent=m+':'+(r<10?'0':'')+r+' minutos';}f();setInterval(function(){s=Math.max(0,s-1);f();if(s===0)location.reload();},1000);})();</script>
 {% elif op.estado == "FINALIZADA" %}
   <div class="msg success"><strong>¡Compra confirmada!</strong> El pago fue verificado por el servidor y tu pedido quedó registrado.</div>
   {% if pedido %}<a class="btn" href="{% url 'mi_pedido' pedido.id %}">Ver mi pedido #{{ pedido.id }}</a>{% endif %}
