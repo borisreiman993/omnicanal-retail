@@ -25,7 +25,7 @@
     {{ filtro.non_field_errors }}{% for campo in filtro %}{% if campo.errors %}<div class="errorlist" role="alert">{{ campo.label }}: {{ campo.errors|join:" " }}</div>{% endif %}{% endfor %}
   </form>
 </details>
-<p class="resultado" aria-live="polite">{{ total }} producto{{ total|pluralize }}{% if hay_filtros %} con los filtros elegidos{% endif %}. Disponible = stock registrado − stock reservado por compras digitales en curso.</p>
+<p class="resultado" aria-live="polite">{{ total }} producto{{ total|pluralize }}{% if hay_filtros %} con los filtros elegidos{% endif %}.</p>
 {% if filas %}
 <ul class="rejilla">
 {% for f in filas %}{% with p=f.producto %}
