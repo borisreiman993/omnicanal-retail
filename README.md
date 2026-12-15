@@ -1,4 +1,4 @@
-# Sistema de Gestión Omnicanal para Retail (ejecución local)
+# Sistema de Gestión Omnicanal para Retail
 
 Aplicación web hecha con **Django (Python)**, backend y frontend en el mismo proyecto, con **PostgreSQL** como base de datos.
 Implementa lo descrito en el informe técnico (Caso 8): cuatro perfiles (Cliente, Administrador, Vendedor, Bodeguero),
@@ -173,9 +173,9 @@ python manage.py cargar_productos_csv mis_productos.csv
 En `.env`: `PAGO_PROVEEDOR=paypal_sandbox`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` (de developer.paypal.com) y
 `PAGO_CUENTA_RECEPTORA` con el correo de tu cuenta Business de Sandbox. PayPal no acepta pesos chilenos:
 el adaptador convierte según `PAYPAL_MONEDA` y `PAYPAL_CLP_POR_UNIDAD` (tasa de ejemplo que debes ajustar).
-**Importante:** ese adaptador está escrito según la documentación de PayPal pero **no fue probado contra PayPal real**.
+**Verificado:** el adaptador se probó contra PayPal Sandbox el 15/12/2026, con una compra completa en el entorno desplegado en Azure.
 
-## 11. Pruebas automáticas (82)
+## 11. Pruebas automáticas (86)
 ```powershell
 python manage.py test core
 ```
