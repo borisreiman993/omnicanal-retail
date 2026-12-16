@@ -175,3 +175,106 @@ html[data-tema="oscuro"] .menu a.btn-sesion-destacado{background:#ff8a5c;border-
 html[data-tema="oscuro"] .menu a.btn-sesion-destacado:hover{background:#ffa27d;border-color:#ffa27d}
 .menu a.btn-sesion[aria-current="page"]{background:var(--primario);color:var(--sobre-primario)}
 @media (prefers-reduced-motion:no-preference){.menu a.btn-sesion{transition:transform .15s,background .15s,color .15s}.menu a.btn-sesion:hover{transform:translateY(-2px)}}
+
+
+/* ---- Mejora UI: modalidades de entrega ---- */
+
+.entrega-selector {
+    border: 0;
+    padding: 0;
+    margin: 1.2rem 0;
+    min-width: 0;
+}
+
+.entrega-selector legend {
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0;
+}
+
+.entrega-intro {
+    margin: .3rem 0 .8rem;
+}
+
+.entrega-opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+    padding: 0;
+    margin: 0;
+}
+
+.entrega-opciones li {
+    display: flex;
+    min-width: 0;
+}
+
+.entrega-opciones .entrega-tarjeta {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    width: 100%;
+    padding: 1rem;
+    margin: 0;
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.entrega-tarjeta:hover {
+    border-color: var(--primario);
+}
+
+.entrega-tarjeta:has(input:checked) {
+    border-color: var(--primario);
+    background: var(--primario-suave);
+}
+
+.entrega-tarjeta:has(input:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+}
+
+.entrega-tarjeta input[type="radio"] {
+    accent-color: var(--primario);
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: .2rem 0 0;
+    flex: none;
+    cursor: pointer;
+}
+
+.entrega-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    min-width: 0;
+}
+
+.entrega-icono {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: var(--primario);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.entrega-contenido strong {
+    font-size: 1rem;
+}
+
+.entrega-descripcion {
+    color: var(--suave);
+    font-size: .85rem;
+    font-weight: 400;
+}
+
+@media (max-width: 600px) {
+    .entrega-opciones {
+        grid-template-columns: 1fr;
+    }
+}
