@@ -4,7 +4,7 @@
 <h1>Pago de la compra</h1>
 <div class="pasos"><span class="paso hecho">1. Carrito</span><span class="paso hecho">2. Sucursal y entrega</span><span class="paso actual">3. Pago</span></div>
 <div class="card">
-<p>Operación <code>{{ op.referencia }}</code> · Sucursal <strong>{{ op.sucursal }}</strong> · {{ op.get_modalidad_display }}{% if op.direccion_despacho %} a {{ op.direccion_despacho }}{% endif %}</p>
+<p>Operación <code>{{ op.referencia }}</code> · <strong>{{ op.sucursal }}</strong> · {{ op.get_modalidad_display }}{% if op.direccion_despacho %} a {{ op.direccion_despacho }}{% endif %}</p>
 <table><tr><th>Producto</th><th class="n">Cantidad</th><th class="n">Subtotal</th></tr>
 {% for d in op.detalles.all %}<tr><td>{{ d.producto.nombre }}</td><td class="n">{{ d.cantidad }}</td><td class="n">{{ d.subtotal|clp }}</td></tr>{% endfor %}
 <tr><th colspan="2" class="n">Total a pagar</th><th class="n">{{ op.total|clp }}</th></tr></table></div>

@@ -54,7 +54,7 @@
     </ol>
 </section>
 
-<div class="card"><p>{{ pedido.get_modalidad_display }} · Sucursal {{ pedido.sucursal }}{% if pedido.direccion_despacho %} · Dirección: {{ pedido.direccion_despacho }}{% endif %}</p>
+<div class="card"><p>{{ pedido.get_modalidad_display }} · {{ pedido.sucursal }}{% if pedido.direccion_despacho %} · Dirección: {{ pedido.direccion_despacho }}{% endif %}</p>
 {% if operador %}<p><strong>Operador logístico:</strong> {{ operador.nombre }}{% if operador.contacto %} · {{ operador.contacto }}{% endif %}{% if operador.referencia_seguimiento %} · Seguimiento {{ operador.referencia_seguimiento }}{% endif %}</p>{% endif %}</div>
 <table><tr><th>Producto</th><th class="n">Cantidad</th><th class="n">Subtotal</th></tr>
 {% for d in detalles %}<tr><td>{{ d.producto.nombre }}</td><td class="n">{{ d.cantidad }}</td><td class="n">{{ d.subtotal|clp }}</td></tr>{% endfor %}
