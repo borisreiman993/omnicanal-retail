@@ -318,11 +318,34 @@ def producto_form(request, producto_id=None):
     return render(request, "core/producto_form.html", {"form": form, "producto": producto})
 
 
+
 @rol_requerido(ADMIN, BODEGUERO)
 def stock_critico(request):
     perfil = request.user.perfil
     sucursal = perfil.sucursal if perfil.rol == BODEGUERO else None
-    return render(request, "core/stock_critico.html", {"existencias": services.existencias_criticas(sucursal), "sucursal": sucursal})
+
+    existencias = list(services.existencias_criticas(sucursal))
+
+    total_alertas = len(existencias)
+
+    bajo_umbral = sum(
+        1 for e in existencias
+        if e.disp < e.producto.umbral_stock_critico
+    )
+
+    en_umbral = sum(
+        1 for e in existencias
+        if e.disp == e.producto.umbral_stock_critico
+    )
+
+    return render(request, "core/stock_critico.html", {
+        "existencias": existencias,
+        "sucursal": sucursal,
+        "total_alertas": total_alertas,
+        "bajo_umbral": bajo_umbral,
+        "en_umbral": en_umbral,
+    })
+
 
 
 # ------------------------------------------------------------------ vendedor (RF-05 / RF-14)

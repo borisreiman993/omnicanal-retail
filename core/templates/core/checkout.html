@@ -12,9 +12,49 @@
 <p class="ayuda">Cada compra se atiende desde una sola sucursal.</p></div>
 <div class="card"><form method="post">{% csrf_token %}
 <label for="id_sucursal">{{ form.sucursal.label }}</label>{{ form.sucursal }}{{ form.sucursal.errors }}
-<label>{{ form.modalidad.label }}</label>
-<ul class="radio-lista">{% for r in form.modalidad %}<li><label>{{ r.tag }} {{ r.choice_label }}</label></li>{% endfor %}</ul>{{ form.modalidad.errors }}
-<div class="ayuda">Retiro en tienda: lo retiras en la sucursal elegida. Despacho: indica la dirección.</div>
+<fieldset class="entrega-selector">
+    <legend>{{ form.modalidad.label }}</legend>
+
+    <p class="ayuda entrega-intro">
+        Selecciona cómo deseas recibir tu compra.
+    </p>
+
+    <ul class="radio-lista entrega-opciones">
+        {% for r in form.modalidad %}
+        <li>
+            <label class="entrega-tarjeta">
+                {{ r.tag }}
+
+                <span class="entrega-contenido">
+                    {% if "retiro" in r.choice_label|lower %}
+                    <svg class="entrega-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9l2-5h14l2 5M3 9h18v3H3zM5 12v9h14v-9M9 21v-6h6v6"/>
+                    </svg>
+                    {% elif "despacho" in r.choice_label|lower %}
+                    <svg class="entrega-icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 5h13v13H2zM15 9h4l3 4v5h-7"/>
+                        <circle cx="6" cy="19" r="2"/>
+                        <circle cx="18" cy="19" r="2"/>
+                    </svg>
+                    {% endif %}
+
+                    <strong>{{ r.choice_label }}</strong>
+
+                    <span class="entrega-descripcion">
+                        {% if "retiro" in r.choice_label|lower %}
+                            Retira tu compra en la sucursal seleccionada.
+                        {% elif "despacho" in r.choice_label|lower %}
+                            Recibe tu compra en la dirección que indiques.
+                        {% endif %}
+                    </span>
+                </span>
+            </label>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {{ form.modalidad.errors }}
+</fieldset>
 <label for="id_direccion">{{ form.direccion.label }}</label>{{ form.direccion }}{{ form.direccion.errors }}
 <p>Al continuar se reservan las unidades por {{ RESERVA_MINUTOS }} minutos mientras realizas el pago.</p>
 <button class="btn" type="submit">Reservar y pagar</button> <a class="btn sec" href="{% url 'carrito' %}">Volver al carrito</a></form></div>

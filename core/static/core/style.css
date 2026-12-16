@@ -175,3 +175,347 @@ html[data-tema="oscuro"] .menu a.btn-sesion-destacado{background:#ff8a5c;border-
 html[data-tema="oscuro"] .menu a.btn-sesion-destacado:hover{background:#ffa27d;border-color:#ffa27d}
 .menu a.btn-sesion[aria-current="page"]{background:var(--primario);color:var(--sobre-primario)}
 @media (prefers-reduced-motion:no-preference){.menu a.btn-sesion{transition:transform .15s,background .15s,color .15s}.menu a.btn-sesion:hover{transform:translateY(-2px)}}
+
+
+/* ---- Mejora UI: modalidades de entrega ---- */
+
+.entrega-selector {
+    border: 0;
+    padding: 0;
+    margin: 1.2rem 0;
+    min-width: 0;
+}
+
+.entrega-selector legend {
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0;
+}
+
+.entrega-intro {
+    margin: .3rem 0 .8rem;
+}
+
+.entrega-opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+    padding: 0;
+    margin: 0;
+}
+
+.entrega-opciones li {
+    display: flex;
+    min-width: 0;
+}
+
+.entrega-opciones .entrega-tarjeta {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    width: 100%;
+    padding: 1rem;
+    margin: 0;
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.entrega-tarjeta:hover {
+    border-color: var(--primario);
+}
+
+.entrega-tarjeta:has(input:checked) {
+    border-color: var(--primario);
+    background: var(--primario-suave);
+}
+
+.entrega-tarjeta:has(input:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+}
+
+.entrega-tarjeta input[type="radio"] {
+    accent-color: var(--primario);
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: .2rem 0 0;
+    flex: none;
+    cursor: pointer;
+}
+
+.entrega-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    min-width: 0;
+}
+
+.entrega-icono {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: var(--primario);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.entrega-contenido strong {
+    font-size: 1rem;
+}
+
+.entrega-descripcion {
+    color: var(--suave);
+    font-size: .85rem;
+    font-weight: 400;
+}
+
+@media (max-width: 600px) {
+    .entrega-opciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ---- Mejora UI: progreso del pedido ---- */
+
+.pedido-estado-label {
+    margin: 0 0 .3rem;
+    color: var(--suave);
+    font-size: .9rem;
+}
+
+.pedido-estado-actual {
+    margin: 0 0 1rem;
+}
+
+.pedido-estado-actual .tag {
+    font-size: 1.25rem;
+    padding: .4rem 1rem;
+}
+
+.pedido-progreso {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: .8rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 .3rem;
+}
+
+.pedido-etapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: 1rem .5rem;
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    text-align: center;
+    background: var(--superficie);
+}
+
+.pedido-marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.pedido-etapa strong {
+    font-size: .95rem;
+}
+
+.pedido-etapa small {
+    color: var(--suave);
+    font-size: .78rem;
+}
+
+.pedido-etapa-actual {
+    background: var(--primario-suave);
+    border-color: var(--primario);
+}
+
+.pedido-etapa-actual .pedido-marca {
+    background: var(--primario);
+    color: var(--sobre-primario);
+    border-color: var(--primario);
+}
+
+.pedido-etapa-completa {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+}
+
+.pedido-etapa-completa .pedido-marca {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: var(--ok);
+}
+
+.pedido-etapa-pendiente {
+    color: var(--suave);
+}
+
+@media (max-width: 600px) {
+    .pedido-progreso {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-etapa {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: .2rem .8rem;
+        text-align: left;
+        justify-items: start;
+    }
+
+    .pedido-marca {
+        grid-row: span 2;
+    }
+}
+
+
+/* ---- Mejora UI: indicadores de stock critico ---- */
+
+.stock-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0;
+}
+
+.stock-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: 1.2rem;
+    min-width: 0;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--primario);
+    border-radius: 12px;
+}
+
+.stock-icono {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--primario);
+}
+
+.stock-indicador-titulo {
+    color: var(--texto);
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.stock-indicador-numero {
+    color: var(--primario);
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.stock-indicador-bajo {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+}
+
+.stock-indicador-bajo .stock-icono,
+.stock-indicador-bajo .stock-indicador-numero,
+.stock-valor-bajo {
+    color: var(--bad);
+}
+
+.stock-indicador-umbral {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+}
+
+.stock-indicador-umbral .stock-icono,
+.stock-indicador-umbral .stock-indicador-numero,
+.stock-valor-umbral {
+    color: var(--warn);
+}
+
+.stock-alerta {
+    white-space: nowrap;
+    padding: .3rem .65rem;
+}
+
+.stock-tabla {
+    border-radius: 10px;
+}
+
+.stock-tabla table {
+    min-width: 760px;
+}
+
+.stock-tabla tbody tr:hover {
+    background: var(--primario-suave);
+}
+
+.stock-medidor {
+    display: block;
+    width: 100%;
+    max-width: 5.5rem;
+    height: .45rem;
+    margin: .3rem 0 0 auto;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--borde);
+}
+
+.stock-medidor-bajo {
+    --stock-medidor-color: var(--bad);
+}
+
+.stock-medidor-umbral {
+    --stock-medidor-color: var(--warn);
+}
+
+.stock-medidor::-webkit-progress-bar {
+    background: var(--borde);
+    border-radius: 999px;
+}
+
+.stock-medidor::-webkit-progress-value {
+    background: var(--stock-medidor-color);
+    border-radius: 999px;
+}
+
+.stock-medidor::-moz-progress-bar {
+    background: var(--stock-medidor-color);
+    border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+    .stock-resumen {
+        grid-template-columns: 1fr;
+        gap: .7rem;
+    }
+
+    .stock-indicador {
+        padding: 1rem;
+    }
+
+    .stock-indicador-numero {
+        font-size: 1.8rem;
+    }
+}

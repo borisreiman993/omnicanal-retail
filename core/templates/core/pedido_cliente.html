@@ -1,8 +1,60 @@
 {% extends "core/base.html" %}
 {% load core_extras %}
 {% block contenido %}
-<h1>Pedido #{{ pedido.id }} <span class="tag {{ pedido.estado|clase_estado }}">{{ pedido.get_estado_display }}</span></h1>
-<div class="card"><p>{{ pedido.get_modalidad_display }} · Sucursal {{ pedido.sucursal }}{% if pedido.direccion_despacho %} · Dirección: {{ pedido.direccion_despacho }}{% endif %}</p>
+
+<h1>Pedido #{{ pedido.id }}</h1>
+
+<section class="card pedido-progreso-card">
+    <p class="pedido-estado-label">Estado actual del pedido</p>
+
+    <p class="pedido-estado-actual">
+        <span class="tag {{ pedido.estado|clase_estado }}">
+            {{ pedido.get_estado_display }}
+        </span>
+    </p>
+
+    <h2>Progreso de tu pedido</h2>
+
+    <ol class="pedido-progreso" aria-label="Progreso del pedido">
+
+        {% for codigo, nombre in pedido.ESTADOS %}
+
+            {% if codigo != "EN_ENVIO" or pedido.modalidad == "DESPACHO" %}
+
+                {% if codigo == pedido.estado %}
+
+                    <li class="pedido-etapa pedido-etapa-actual" aria-current="step">
+                        <span class="pedido-marca" aria-hidden="true">●</span>
+                        <strong>{{ nombre }}</strong>
+                        <small>Estado actual</small>
+                    </li>
+
+                {% elif pedido.estado == "ENTREGADO" or codigo == "SOLICITADO" or codigo == "EN_PREPARACION" and pedido.estado != "SOLICITADO" or codigo == "PREPARADO" and pedido.estado == "EN_ENVIO" %}
+
+                    <li class="pedido-etapa pedido-etapa-completa">
+                        <span class="pedido-marca" aria-hidden="true">✓</span>
+                        <strong>{{ nombre }}</strong>
+                        <small>Completado</small>
+                    </li>
+
+                {% else %}
+
+                    <li class="pedido-etapa pedido-etapa-pendiente">
+                        <span class="pedido-marca" aria-hidden="true">○</span>
+                        <strong>{{ nombre }}</strong>
+                        <small>Pendiente</small>
+                    </li>
+
+                {% endif %}
+
+            {% endif %}
+
+        {% endfor %}
+
+    </ol>
+</section>
+
+<div class="card"><p>{{ pedido.get_modalidad_display }} · {{ pedido.sucursal }}{% if pedido.direccion_despacho %} · Dirección: {{ pedido.direccion_despacho }}{% endif %}</p>
 {% if operador %}<p><strong>Operador logístico:</strong> {{ operador.nombre }}{% if operador.contacto %} · {{ operador.contacto }}{% endif %}{% if operador.referencia_seguimiento %} · Seguimiento {{ operador.referencia_seguimiento }}{% endif %}</p>{% endif %}</div>
 <table><tr><th>Producto</th><th class="n">Cantidad</th><th class="n">Subtotal</th></tr>
 {% for d in detalles %}<tr><td>{{ d.producto.nombre }}</td><td class="n">{{ d.cantidad }}</td><td class="n">{{ d.subtotal|clp }}</td></tr>{% endfor %}
