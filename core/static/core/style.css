@@ -278,3 +278,109 @@ html[data-tema="oscuro"] .menu a.btn-sesion-destacado:hover{background:#ffa27d;b
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ---- Mejora UI: progreso del pedido ---- */
+
+.pedido-estado-label {
+    margin: 0 0 .3rem;
+    color: var(--suave);
+    font-size: .9rem;
+}
+
+.pedido-estado-actual {
+    margin: 0 0 1rem;
+}
+
+.pedido-estado-actual .tag {
+    font-size: 1.25rem;
+    padding: .4rem 1rem;
+}
+
+.pedido-progreso {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: .8rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 .3rem;
+}
+
+.pedido-etapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: 1rem .5rem;
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    text-align: center;
+    background: var(--superficie);
+}
+
+.pedido-marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.pedido-etapa strong {
+    font-size: .95rem;
+}
+
+.pedido-etapa small {
+    color: var(--suave);
+    font-size: .78rem;
+}
+
+.pedido-etapa-actual {
+    background: var(--primario-suave);
+    border-color: var(--primario);
+}
+
+.pedido-etapa-actual .pedido-marca {
+    background: var(--primario);
+    color: var(--sobre-primario);
+    border-color: var(--primario);
+}
+
+.pedido-etapa-completa {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+}
+
+.pedido-etapa-completa .pedido-marca {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: var(--ok);
+}
+
+.pedido-etapa-pendiente {
+    color: var(--suave);
+}
+
+@media (max-width: 600px) {
+    .pedido-progreso {
+        grid-template-columns: 1fr;
+    }
+
+    .pedido-etapa {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: .2rem .8rem;
+        text-align: left;
+        justify-items: start;
+    }
+
+    .pedido-marca {
+        grid-row: span 2;
+    }
+}
