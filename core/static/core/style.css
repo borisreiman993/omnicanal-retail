@@ -384,3 +384,138 @@ html[data-tema="oscuro"] .menu a.btn-sesion-destacado:hover{background:#ffa27d;b
         grid-row: span 2;
     }
 }
+
+
+/* ---- Mejora UI: indicadores de stock critico ---- */
+
+.stock-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0;
+}
+
+.stock-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: 1.2rem;
+    min-width: 0;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--primario);
+    border-radius: 12px;
+}
+
+.stock-icono {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--primario);
+}
+
+.stock-indicador-titulo {
+    color: var(--texto);
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.stock-indicador-numero {
+    color: var(--primario);
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.stock-indicador-bajo {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+}
+
+.stock-indicador-bajo .stock-icono,
+.stock-indicador-bajo .stock-indicador-numero,
+.stock-valor-bajo {
+    color: var(--bad);
+}
+
+.stock-indicador-umbral {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+}
+
+.stock-indicador-umbral .stock-icono,
+.stock-indicador-umbral .stock-indicador-numero,
+.stock-valor-umbral {
+    color: var(--warn);
+}
+
+.stock-alerta {
+    white-space: nowrap;
+    padding: .3rem .65rem;
+}
+
+.stock-tabla {
+    border-radius: 10px;
+}
+
+.stock-tabla table {
+    min-width: 760px;
+}
+
+.stock-tabla tbody tr:hover {
+    background: var(--primario-suave);
+}
+
+.stock-medidor {
+    display: block;
+    width: 100%;
+    max-width: 5.5rem;
+    height: .45rem;
+    margin: .3rem 0 0 auto;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--borde);
+}
+
+.stock-medidor-bajo {
+    --stock-medidor-color: var(--bad);
+}
+
+.stock-medidor-umbral {
+    --stock-medidor-color: var(--warn);
+}
+
+.stock-medidor::-webkit-progress-bar {
+    background: var(--borde);
+    border-radius: 999px;
+}
+
+.stock-medidor::-webkit-progress-value {
+    background: var(--stock-medidor-color);
+    border-radius: 999px;
+}
+
+.stock-medidor::-moz-progress-bar {
+    background: var(--stock-medidor-color);
+    border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+    .stock-resumen {
+        grid-template-columns: 1fr;
+        gap: .7rem;
+    }
+
+    .stock-indicador {
+        padding: 1rem;
+    }
+
+    .stock-indicador-numero {
+        font-size: 1.8rem;
+    }
+}
